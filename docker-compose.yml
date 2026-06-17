@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+
+  microservice-clients:
+    build: ./microservice-clients
+    ports:
+      - "3001:3001"
+    depends_on:
+      - mongo
+
+  microservice-voyages:
+    build: ./microservice-voyages
+    ports:
+      - "3002:3002"
+    depends_on:
+      - mongo
+
+  gateway:
+    build: ./gateway
+    ports:
+      - "8080:8080"
+    depends_on:
+      - microservice-clients
+      - microservice-voyages
+
+  mongo:
+    image: mongo:6
+    ports:
+      - "27017:27017"
+    volumes:
+      - agence-data:/data/db
+
+volumes:
+  agence-data:
